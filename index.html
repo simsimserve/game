@@ -456,6 +456,9 @@ function enterFinale(){
   FIN.monster = { hp:700, max:700, phase:1, x:0, dir:1, cool:1.4, hurt:0, roar:0 };
   state.px = 0;
   state.count = 1;
+  state.fx.length = 0;      // runner leftovers must not freeze on screen during the duel
+  state.parts.length = 0;
+  state.bullets.length = 0;
   state.shake = 14; state.flash = 0.9;
   sfxTransform(); vibrate([30, 50, 30, 50, 120]);
   banner('البطل اتولّد!');
