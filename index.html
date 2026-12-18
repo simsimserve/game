@@ -501,7 +501,10 @@ function monsterAttack(){
   for (var i = 0; i < n; i++){
     var spread = (n === 1) ? 0 : (i - (n-1)/2) * 0.34;
     var dy = (heroY() - 18) - (monsterY() + 40);
-    var tFlight = Math.max(0.35, dy / speed);
+    // flight time including the 150px/s^2 gravity the shots get in updateFinale
+    var disc = speed*speed + 2*150*dy;
+    var tFlight = (-speed + Math.sqrt(Math.max(0, disc))) / 150;
+    if (!isFinite(tFlight) || tFlight < 0.25) tFlight = Math.max(0.25, dy/speed);
     FIN.shots.push({
       x: monsterX(), y: monsterY() + 40,
       // aim where the hero is when the shot arrives, so standing still gets hit and moving dodges
