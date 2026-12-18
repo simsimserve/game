@@ -453,7 +453,7 @@ function enterFinale(){
   state.phase = 'hero';
   FIN.on = true; FIN.t = 0; FIN.shots = []; FIN.rockets = [];
   FIN.hero = { hp:5, max:5, inv:0, cool:0.30, flash:0 };
-  FIN.monster = { hp:700, max:700, phase:1, x:0, dir:1, cool:1.4, hurt:0, roar:0 };
+  FIN.monster = { hp:800, max:800, phase:1, x:0, dir:1, cool:1.4, hurt:0, roar:0 };
   state.px = 0;
   state.count = 1;
   state.fx.length = 0;      // runner leftovers must not freeze on screen during the duel
@@ -474,7 +474,7 @@ function fireRocket(){
 
 function hitMonster(r){
   var m = FIN.monster;
-  var dmg = 55 + Math.round(Math.random()*15);
+  var dmg = 34 + Math.round(Math.random()*10);
   m.hp = Math.max(0, m.hp - dmg);
   m.hurt = 1;
   state.shake = Math.max(state.shake, 5);
@@ -521,7 +521,7 @@ function damageHero(){
   var h = FIN.hero;
   if (h.inv > 0) return;
   h.hp--;
-  h.inv = 2.2;
+  h.inv = 1.6;
   h.flash = 1;
   state.flash = 0.6;
   state.shake = Math.max(state.shake, 9);
@@ -559,7 +559,7 @@ function updateFinale(dt){
 
   m.cool -= dt;
   if (m.cool <= 0){
-    m.cool = m.phase === 1 ? 1.85 : (m.phase === 2 ? 1.40 : 1.05);
+    m.cool = m.phase === 1 ? 1.25 : (m.phase === 2 ? 0.95 : 0.72);
     monsterAttack();
   }
 
