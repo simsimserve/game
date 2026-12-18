@@ -500,9 +500,12 @@ function monsterAttack(){
   var speed = m.phase === 1 ? H*0.30 : (m.phase === 2 ? H*0.38 : H*0.46);
   for (var i = 0; i < n; i++){
     var spread = (n === 1) ? 0 : (i - (n-1)/2) * 0.34;
+    var dy = (heroY() - 18) - (monsterY() + 40);
+    var tFlight = Math.max(0.35, dy / speed);
     FIN.shots.push({
       x: monsterX(), y: monsterY() + 40,
-      vx: (heroX() - monsterX())/H*speed*0.55 + spread*W*0.16,
+      // aim where the hero is when the shot arrives, so standing still gets hit and moving dodges
+      vx: (heroX() - monsterX()) / tFlight + spread*W*0.10,
       vy: speed,
       r: m.phase === 3 ? 13 : 11
     });
